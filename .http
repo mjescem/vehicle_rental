@@ -1,0 +1,24 @@
+### ── Pilots ───────────────────────────────────────────────────────────────────
+
+### List all pilots
+GET http://localhost:8080/api/pilots
+Accept: application/json
+
+###
+
+### Get pilot by ID
+GET http://localhost:8080/api/pilots/1
+Accept: application/json
+
+###
+
+### Register a pilot
+POST http://localhost:8080/api/pilots
+Content-Type: application/json
+
+{
+  "name": "Jana Reyes",
+  "licenseNumber": "AG-2147-PH"
+}
+
+###
