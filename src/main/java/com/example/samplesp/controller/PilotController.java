@@ -1,4 +1,4 @@
-package com.example.samplesp.controller.pilot;
+package com.example.samplesp.controller;
 
 import com.example.samplesp.repository.pilot.Pilot;
 import com.example.samplesp.service.pilot.PilotService;

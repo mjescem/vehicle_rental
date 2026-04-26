@@ -22,3 +22,62 @@ Content-Type: application/json
 }
 
 ###
+
+### ── Vehicles ────────────────────────────────────────────────────────────────
+
+### List all vehicles
+GET http://localhost:8080/api/vehicles
+Accept: application/json
+
+###
+
+### Get vehicle by ID (numeric — works)
+GET http://localhost:8080/api/vehicles/1
+Accept: application/json
+
+###
+
+### Get vehicle by non-numeric ID (regex rejects — returns 404 at routing layer)
+GET http://localhost:8080/api/vehicles/abc
+Accept: application/json
+
+###
+
+### Get hover-bikes from year 2147 (4-digit year constraint)
+GET http://localhost:8080/api/vehicles/hover-bike/year/2147
+Accept: application/json
+
+###
+
+### Create a vehicle
+POST http://localhost:8080/api/vehicles
+Content-Type: application/json
+
+{
+  "name": "SkyPod X1",
+  "type": "sky-pod",
+  "capacity": 4,
+  "manufactureYear": 2147,
+  "available": true
+}
+
+###
+
+### Update a vehicle (full replacement)
+PUT http://localhost:8080/api/vehicles/1
+Content-Type: application/json
+
+{
+  "name": "SkyPod X1 Revised",
+  "type": "sky-pod",
+  "capacity": 6,
+  "manufactureYear": 2147,
+  "available": true
+}
+
+###
+
+### Delete a vehicle
+DELETE http://localhost:8080/api/vehicles/1
+
+###
