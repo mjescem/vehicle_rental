@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Getter
 @Setter
@@ -22,6 +24,9 @@ public class MaintenanceLog {
 
     @Column(nullable = false)
     private String technician;
+
+    @Column(nullable = false)
+    private LocalDate serviceDate;
 
     @ManyToOne
     @JoinColumn(name = "vehicle_id")

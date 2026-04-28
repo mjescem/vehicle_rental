@@ -113,3 +113,24 @@ Content-Type: application/json
 }
 
 ###
+
+
+### ── Maintenance ──────────────────────────────────────────────────────────────
+
+### List maintenance logs for vehicle 1
+GET http://localhost:8080/api/vehicles/2/maintenance
+Accept: application/json
+
+###
+
+### Add a maintenance log for vehicle 1
+POST http://localhost:8080/api/vehicles/2/maintenance
+Content-Type: application/json
+
+{
+  "serviceDate": "2147-05-15",
+  "description": "Replaced anti-grav coils and recalibrated thrust matrix.",
+  "technician": "Eng. Marco Santos"
+}
+
+###
