@@ -20,6 +20,9 @@ public class Booking {
     private Long id;
 
     @Column(nullable = false)
+    private long totalPrice;
+
+    @Column(nullable = false)
     private LocalDate startDate;
 
     @Column(nullable = false)

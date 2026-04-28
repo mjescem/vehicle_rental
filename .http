@@ -81,3 +81,35 @@ Content-Type: application/json
 DELETE http://localhost:8080/api/vehicles/1
 
 ###
+
+### ── Bookings ─────────────────────────────────────────────────────────────────
+
+### List all bookings for pilot 1
+GET http://localhost:8080/api/pilots/1/bookings
+Accept: application/json
+
+###
+
+### Filter bookings by status (ACTIVE | COMPLETED | CANCELLED)
+GET http://localhost:8080/api/pilots/1/bookings?status=ACTIVE
+Accept: application/json
+
+###
+
+### Get one specific booking for pilot 1
+GET http://localhost:8080/api/pilots/1/bookings/2
+Accept: application/json
+
+###
+
+### Create a booking for pilot 1
+POST http://localhost:8080/api/pilots/1/bookings
+Content-Type: application/json
+
+{
+  "vehicleId": 2,
+  "startDate": "2147-06-01",
+  "endDate": "2147-06-05"
+}
+
+###
