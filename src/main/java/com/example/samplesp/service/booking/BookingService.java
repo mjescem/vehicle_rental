@@ -1,5 +1,6 @@
 package com.example.samplesp.service.booking;
 
+import com.example.samplesp.config.pricing.PricingEngine;
 import com.example.samplesp.exception.NotFoundException;
 import com.example.samplesp.repository.booking.*;
 import com.example.samplesp.repository.pilot.Pilot;
@@ -16,13 +17,15 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final PilotRepository pilotRepository;
     private final VehicleRepository vehicleRepository;
+    private final PricingEngine pricingEngine;
 
     public BookingService(BookingRepository bookingRepository,
                           PilotRepository pilotRepository,
-                          VehicleRepository vehicleRepository){
+                          VehicleRepository vehicleRepository, PricingEngine pricingEngine){
         this.bookingRepository = bookingRepository;
         this.pilotRepository = pilotRepository;
         this.vehicleRepository = vehicleRepository;
+        this.pricingEngine = pricingEngine;
     }
 
     public List<Booking> findByPilot(Long pilotId, BookingStatus status) {
@@ -43,7 +46,7 @@ public class BookingService {
         Vehicle vehicle = vehicleRepository.findById(requestDTO.getVehicleId()).orElseThrow(() -> new NotFoundException("Vehicle not found."));
 
         int days  = (int) ChronoUnit.DAYS.between(requestDTO.getStartDate(), requestDTO.getEndDate());
-        long price = 100L * days;
+        long price = pricingEngine.calculatePrice(vehicle.getType(), days);
 
         Booking booking = new Booking();
         booking.setPilot(pilot);
