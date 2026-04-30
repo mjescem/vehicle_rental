@@ -5,6 +5,7 @@ import com.example.samplesp.repository.booking.BookingRequestDTO;
 import com.example.samplesp.repository.booking.BookingResponseDTO;
 import com.example.samplesp.repository.booking.BookingStatus;
 import com.example.samplesp.service.booking.BookingService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,21 +20,22 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
-    @GetMapping
-    public List<BookingResponseDTO> listForPilott(
+    @GetMapping(produces = "application/json")
+    public List<BookingResponseDTO> listForPilot(
             @PathVariable long pilotId,
             @RequestParam(required = false) BookingStatus status) {
 
         return bookingService.findByPilot(pilotId, status);
     }
 
-    @GetMapping(value = "/{bookingId:\\d+}")
-    public Booking getOne(@PathVariable long pilotId,
+    @GetMapping(value = "/{bookingId:\\d+}", produces = "application/json")
+    public BookingResponseDTO getOne(@PathVariable long pilotId,
                                   @PathVariable long bookingId) {
         return bookingService.findByPilotAndBooking(pilotId, bookingId);
     }
 
-    @PostMapping
+    @PostMapping(consumes = "application/json", produces = "application/json")
+    @ResponseStatus(HttpStatus.CREATED)
     public BookingResponseDTO create(@PathVariable long pilotId, @RequestBody BookingRequestDTO request) {
         return bookingService.create(pilotId, request);
     }

@@ -3,6 +3,7 @@ package com.example.samplesp.service.pilot;
 import com.example.samplesp.exception.NotFoundException;
 import com.example.samplesp.repository.pilot.Pilot;
 import com.example.samplesp.repository.pilot.PilotRepository;
+import com.example.samplesp.repository.pilot.PilotRequestDTO;
 import com.example.samplesp.repository.pilot.PilotResponseDTO;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -28,14 +29,17 @@ public class PilotService {
                 .toList();
     }
 
-    public Pilot findById(long id){
-        return repository.findById(id).orElseThrow(() -> new NotFoundException(
+    public PilotResponseDTO findById(long id){
+        return toResponse(repository.findById(id).orElseThrow(() -> new NotFoundException(
                 messageSource.getMessage("pilot.not_found", new Object[]{id}, LocaleContextHolder.getLocale())
-        ));
+        )));
     }
 
-    public Pilot save(Pilot pilot){
-        return repository.save(pilot);
+    public PilotResponseDTO save(PilotRequestDTO request){
+        Pilot pilot = new Pilot();
+        pilot.setName(request.name());
+        pilot.setLicenseNumber(request.licenseNumber());
+        return toResponse(repository.save(pilot));
     }
 
     private PilotResponseDTO toResponse(Pilot p) {

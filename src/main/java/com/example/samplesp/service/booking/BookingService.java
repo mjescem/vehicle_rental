@@ -42,10 +42,10 @@ public class BookingService {
         return bookingRepository.findByPilotId(pilotId).stream().map(b -> toResponse(b, null)).toList();
     }
 
-    public Booking findByPilotAndBooking(long pilotId, long bookingId) {
-        return bookingRepository.findByIdAndPilotId(bookingId, pilotId).orElseThrow(()-> new NotFoundException(
+    public BookingResponseDTO findByPilotAndBooking(long pilotId, long bookingId) {
+        return toResponse(bookingRepository.findByIdAndPilotId(bookingId, pilotId).orElseThrow(()-> new NotFoundException(
                 messageSource.getMessage("booking.not_found", new Object[]{bookingId}, LocaleContextHolder.getLocale())
-        ));
+        )), null);
     }
 
     public BookingResponseDTO create(long pilotId, BookingRequestDTO requestDTO){

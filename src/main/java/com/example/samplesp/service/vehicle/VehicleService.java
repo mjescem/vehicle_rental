@@ -35,7 +35,13 @@ public class VehicleService {
         )),null);
     }
 
-    public VehicleResponseDTO save(Vehicle vehicle){
+    public VehicleResponseDTO save(VehicleRequestDTO request){
+        Vehicle vehicle = new Vehicle();
+        vehicle.setName(request.name());
+        vehicle.setType(request.type());
+        vehicle.setCapacity(request.capacity());
+        vehicle.setManufactureYear(request.manufactureYear());
+        vehicle.setAvailable(request.available());
 
         Vehicle savedVehicle = repository.save(vehicle);
 
@@ -45,17 +51,17 @@ public class VehicleService {
 
     }
 
-    public Vehicle update(long id, Vehicle vehicle){
+    public VehicleResponseDTO update(long id, VehicleRequestDTO vehicle){
         Vehicle updatedVehicle = repository.findById(id).orElseThrow(() -> new NotFoundException(
                 messageSource.getMessage("vehicle.not_found", new Object[]{id}, LocaleContextHolder.getLocale())
         ));
         updatedVehicle.setId(id);
-        updatedVehicle.setType(vehicle.getType());
-        updatedVehicle.setName(vehicle.getName());
-        updatedVehicle.setCapacity(vehicle.getCapacity());
-        updatedVehicle.setAvailable(vehicle.isAvailable());
+        updatedVehicle.setType(vehicle.type());
+        updatedVehicle.setName(vehicle.name());
+        updatedVehicle.setCapacity(vehicle.capacity());
+        updatedVehicle.setAvailable(vehicle.available());
         repository.save(updatedVehicle);
-        return updatedVehicle;
+        return toResponse(updatedVehicle, null);
     }
 
     public void delete(long id) {

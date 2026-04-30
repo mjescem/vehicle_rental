@@ -1,9 +1,9 @@
 package com.example.samplesp.controller;
 
-import com.example.samplesp.repository.maintenancelog.MaintenanceLog;
 import com.example.samplesp.repository.maintenancelog.MaintenanceRequestDTO;
 import com.example.samplesp.repository.maintenancelog.MaintenanceResponseDTO;
 import com.example.samplesp.service.maintenancelog.MaintenanceLogService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,12 +18,13 @@ public class MaintenanceLogController {
         this.service = service;
     }
 
-    @GetMapping
+    @GetMapping(produces = "application/json")
     public List<MaintenanceResponseDTO> listForVehicle(@PathVariable long vehicleId) {
         return service.findByVehicle(vehicleId);
     }
 
-    @PostMapping
+    @PostMapping(consumes = "application/json", produces = "application/json")
+    @ResponseStatus(HttpStatus.CREATED)
     public MaintenanceResponseDTO addLog(@PathVariable long vehicleId, @RequestBody MaintenanceRequestDTO request) {
         return service.addLog(vehicleId, request);
     }
