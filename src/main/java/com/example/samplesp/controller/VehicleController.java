@@ -1,6 +1,7 @@
 package com.example.samplesp.controller;
 
 import com.example.samplesp.repository.vehicle.Vehicle;
+import com.example.samplesp.repository.vehicle.VehicleResponseDTO;
 import com.example.samplesp.service.vehicle.VehicleService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,17 +18,17 @@ public class VehicleController {
     }
 
     @GetMapping
-    public List<Vehicle> findAll(){
+    public List<VehicleResponseDTO> findAll(){
         return service.findAll();
     }
 
     @GetMapping(value = "/{id:\\d+}")
-    public Vehicle findById(@PathVariable long id){
+    public VehicleResponseDTO findById(@PathVariable long id){
         return service.findById(id);
     }
 
     @PostMapping
-    public Vehicle save(@RequestBody Vehicle vehicle){
+    public VehicleResponseDTO save(@RequestBody Vehicle vehicle){
         return service.save(vehicle);
     }
 
@@ -43,7 +44,7 @@ public class VehicleController {
     }
 
     @GetMapping(value = "/{type}/year/{year:\\d{4}}")
-    public List<Vehicle> getByTypeAndYear(
+    public List<VehicleResponseDTO> getByTypeAndYear(
             @PathVariable String type,
             @PathVariable int year) {
         return service.findByTypeAndYear(type, year);

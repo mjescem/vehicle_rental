@@ -1,6 +1,7 @@
 package com.example.samplesp.controller;
 
 import com.example.samplesp.repository.pilot.Pilot;
+import com.example.samplesp.repository.pilot.PilotResponseDTO;
 import com.example.samplesp.service.pilot.PilotService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +18,7 @@ public class PilotController {
     }
 
     @GetMapping
-    public List<Pilot> findAll(){
+    public List<PilotResponseDTO> findAll(){
         return service.findAll();
     }
 

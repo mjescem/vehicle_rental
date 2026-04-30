@@ -2,6 +2,7 @@ package com.example.samplesp.controller;
 
 import com.example.samplesp.repository.maintenancelog.MaintenanceLog;
 import com.example.samplesp.repository.maintenancelog.MaintenanceRequestDTO;
+import com.example.samplesp.repository.maintenancelog.MaintenanceResponseDTO;
 import com.example.samplesp.service.maintenancelog.MaintenanceLogService;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,12 +19,12 @@ public class MaintenanceLogController {
     }
 
     @GetMapping
-    public List<MaintenanceLog> listForVehicle(@PathVariable long vehicleId) {
+    public List<MaintenanceResponseDTO> listForVehicle(@PathVariable long vehicleId) {
         return service.findByVehicle(vehicleId);
     }
 
     @PostMapping
-    public MaintenanceLog addLog(@PathVariable long vehicleId, @RequestBody MaintenanceRequestDTO request) {
+    public MaintenanceResponseDTO addLog(@PathVariable long vehicleId, @RequestBody MaintenanceRequestDTO request) {
         return service.addLog(vehicleId, request);
     }
 }

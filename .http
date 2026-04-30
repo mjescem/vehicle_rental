@@ -134,3 +134,47 @@ Content-Type: application/json
 }
 
 ###
+
+
+### ── i18n / Error demo ────────────────────────────────────────────────────────
+
+### Trigger 404 — vehicle not found (default locale → English message)
+GET http://localhost:8080/api/vehicles/99999
+Accept: application/json
+
+###
+
+### Trigger 404 with Filipino locale
+GET http://localhost:8080/api/vehicles/99999
+Accept: application/json
+Accept-Language: fil
+
+###
+
+### Success response with Filipino locale (Vehicle creation)
+POST http://localhost:8080/api/vehicles
+Content-Type: application/json
+Accept-Language: fil
+
+{
+  "name": "Local Pod",
+  "type": "sky-pod",
+  "capacity": 2,
+  "manufactureYear": 2148,
+  "available": true
+}
+
+###
+
+### Success response with English locale (Booking creation)
+POST http://localhost:8080/api/pilots/1/bookings
+Content-Type: application/json
+Accept-Language: en
+
+{
+  "vehicleId": 1,
+  "startDate": "2147-10-01",
+  "endDate": "2147-10-05"
+}
+
+###

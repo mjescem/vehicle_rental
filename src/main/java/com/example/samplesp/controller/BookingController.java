@@ -2,6 +2,7 @@ package com.example.samplesp.controller;
 
 import com.example.samplesp.repository.booking.Booking;
 import com.example.samplesp.repository.booking.BookingRequestDTO;
+import com.example.samplesp.repository.booking.BookingResponseDTO;
 import com.example.samplesp.repository.booking.BookingStatus;
 import com.example.samplesp.service.booking.BookingService;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class BookingController {
     }
 
     @GetMapping
-    public List<Booking> listForPilott(
+    public List<BookingResponseDTO> listForPilott(
             @PathVariable long pilotId,
             @RequestParam(required = false) BookingStatus status) {
 
@@ -33,7 +34,7 @@ public class BookingController {
     }
 
     @PostMapping
-    public Booking create(@PathVariable long pilotId, @RequestBody BookingRequestDTO request) {
+    public BookingResponseDTO create(@PathVariable long pilotId, @RequestBody BookingRequestDTO request) {
         return bookingService.create(pilotId, request);
     }
 }
